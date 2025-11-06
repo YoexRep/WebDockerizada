@@ -23,7 +23,7 @@ Aplicación web modular dockerizada que implementa una arquitectura de microserv
 1. Clonar el repositorio:
 
 ```bash
-git clone https://github.com/tu-usuario/WebDockerizada.git
+git clone https://github.com/YoexRep/WebDockerizada.git
 cd WebDockerizada
 ```
 
