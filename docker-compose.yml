@@ -1,0 +1,85 @@
+version: "3.9"
+
+services:
+  # Servicio de la API
+  apidock:
+    build: ./apidock
+    container_name: container_apidock
+    ports:
+      - "${API_PORT}:${API_PORT}"
+    volumes:
+      - ./apidock:/app
+      - /app/node_modules
+    environment:
+      - NODE_ENV=development
+      - DB_HOST=${DB_HOST}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+      - DB_PORT=${DB_PORT}
+      - API_PORT=${API_PORT}
+    networks:
+      - docknet
+
+  # Servicio del Frontend
+  frontdock:
+    build: ./frontdock
+    container_name: container_frontdock
+    ports:
+      - "${FRONT_PORT}:${FRONT_PORT}"
+    volumes:
+      - ./frontdock:/app
+      - /app/node_modules
+      - /app/.next
+    environment:
+      - NODE_ENV=development
+      - WATCHPACK_POLLING=true
+      - CHOKIDAR_USEPOLLING=true
+      - HOST=0.0.0.0
+      - NEXT_TELEMETRY_DISABLED=1
+      - USE_POLLING=true
+      - FAST_REFRESH=false # Desactiva Fast Refresh (a veces falla en Docker)
+      - PORT=${FRONT_PORT}
+      - FRONT_PORT=${FRONT_PORT}
+      - API_PORT=${API_PORT}
+      - NEXT_PUBLIC_API_URL=http://localhost:${API_PORT}
+    command: npm run dev -- --hostname 0.0.0.0 --port ${FRONT_PORT}
+    networks:
+      - docknet
+
+  # Servicio de la base de datos
+  dbdock:
+    build: ./dbdock
+    container_name: container_db_postgres
+    environment:
+      - POSTGRES_DB=${DB_NAME}
+      - POSTGRES_USER=${DB_USER}
+      - POSTGRES_PASSWORD=${DB_PASSWORD}
+    ports:
+      - "${DB_HOST_PORT}:${DB_PORT}" # mapeo host:container (DB_HOST_PORT:DB_PORT)
+    volumes:
+      # Para Postgres 18+ es recomendable montar en /var/lib/postgresql
+      # (no en /var/lib/postgresql/data) para evitar problemas de formato
+      # y permitir futuros pg_upgrade correctamente.
+      - db_data:/var/lib/postgresql
+    networks:
+      - docknet
+
+  # Servicio de pgAdmin
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: container_pgadmin
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@gmail.com
+      - PGADMIN_DEFAULT_PASSWORD=admin
+    ports:
+      - "${PGADMIN_HOST_PORT}:${PGADMIN_CONTAINER_PORT}"
+    networks:
+      - docknet
+
+networks:
+  docknet:
+    driver: bridge
+
+volumes:
+  db_data:

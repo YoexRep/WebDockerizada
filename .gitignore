@@ -1,0 +1,70 @@
+# Archivos de entorno y secretos
+**/.env
+.env
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.cert
+*.secret
+key*.json
+*_key.json
+secrets.json
+credentials.json
+
+# Directorios y archivos de Node.js
+**/node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# Directorios de la API
+apidock/coverage
+apidock/dist
+apidock/build
+apidock/.env
+
+# Directorios del Frontend
+frontdock/.next
+frontdock/out
+frontdock/.vercel
+frontdock/build
+frontdock/.env*.local
+frontdock/node_modules
+frontdock/.env
+
+
+# Logs y archivos temporales
+logs
+*.log
+*.bak
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# IDEs y editores
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# Archivos de AWS
+.aws/
+aws.json
+.aws-credentials
+
+# Archivos de cache
+.cache/
+.temp/
+.tmp/
+dist/
+build/
+
+# Archivos de test y coverage
+coverage/
+.nyc_output/
+junit.xml
+
